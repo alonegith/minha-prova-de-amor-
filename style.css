@@ -1,0 +1,1011 @@
+/* ============================================
+   PARA SOFIA - O SITE DE AMOR MAIS LINDO
+   Cores: #000000 (Preto) | #00aeff (Azul Neon) | #ff1a1a (Vermelho)
+   ============================================ */
+
+/* Reset e Variáveis */
+:root {
+    --black: #000000;
+    --blue-neon: #00aeff;
+    --red-intense: #ff1a1a;
+    --white: #ffffff;
+    --gray-dark: #1a1a1a;
+    --gray-medium: #2d2d2d;
+    
+    --glow-blue: 0 0 20px rgba(0, 174, 255, 0.6), 0 0 40px rgba(0, 174, 255, 0.3);
+    --glow-red: 0 0 20px rgba(255, 26, 26, 0.6), 0 0 40px rgba(255, 26, 26, 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ============================================
+   FUNDO E PARTÍCULAS
+   ============================================ */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(0, 174, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 26, 26, 0.15) 0%, transparent 50%),
+        var(--black);
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--blue-neon);
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+    box-shadow: 0 0 10px var(--blue-neon);
+}
+
+.particle.red {
+    background: var(--red-intense);
+    box-shadow: 0 0 10px var(--red-intense);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ============================================
+   CORAÇÕES FLUTUANTES NO FUNDO
+   ============================================ */
+.floating-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: float-up 15s infinite linear;
+    filter: drop-shadow(0 0 5px var(--red-intense));
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   EFEITO DO MOUSE - CORAÇÕES
+   ============================================ */
+#cursor-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.cursor-heart {
+    position: absolute;
+    font-size: 16px;
+    pointer-events: none;
+    animation: cursor-heart-float 1.5s ease-out forwards;
+}
+
+@keyframes cursor-heart-float {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx, 0), -100px) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   NAVEGAÇÃO
+   ============================================ */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 174, 255, 0.3);
+}
+
+.nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-neon), var(--red-intense));
+    transition: width 0.3s ease;
+}
+
+.nav a:hover {
+    color: var(--blue-neon);
+    text-shadow: 0 0 10px var(--blue-neon);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   SEÇÃO HERO - DECLARAÇÃO
+   ============================================ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 100px 20px;
+    z-index: 10;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 800px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Título com Glow */
+.glow-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, var(--blue-neon), var(--red-intense));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow-pulse 3s ease-in-out infinite;
+    text-shadow: none;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(0, 174, 255, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(255, 26, 26, 0.8));
+    }
+}
+
+.heart-icon {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.05); }
+}
+
+/* Declaração com Efeito Máquina de Escrever */
+.declaration {
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 174, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+#typewriter-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    min-height: 150px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--blue-neon);
+    margin-left: 5px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Botão Coração */
+.heart-button {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--red-intense), #ff4444);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 0 30px rgba(255, 26, 26, 0.5);
+    transition: var(--transition-smooth);
+    z-index: 100;
+    animation: button-glow 2s ease-in-out infinite;
+}
+
+@keyframes button-glow {
+    0%, 100% { box-shadow: 0 0 30px rgba(255, 26, 26, 0.5); }
+    50% { box-shadow: 0 0 50px rgba(255, 26, 26, 0.8), 0 0 70px rgba(0, 174, 255, 0.4); }
+}
+
+.heart-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 26, 26, 0.8);
+}
+
+.heart-button:active {
+    transform: scale(0.95);
+}
+
+.heart-button .heart-icon {
+    font-size: 28px;
+    animation: none;
+}
+
+.button-text {
+    font-size: 10px;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Mensagem de Amor */
+.love-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--white);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px 60px;
+    border-radius: 20px;
+    border: 2px solid var(--red-intense);
+    box-shadow: 0 0 60px rgba(255, 26, 26, 0.5);
+    z-index: 1001;
+    animation: message-appear 0.5s ease-out;
+}
+
+@keyframes message-appear {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.love-message.hidden {
+    display: none;
+}
+
+/* Vibração da tela */
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5px, -5px); }
+    20% { transform: translate(5px, 5px); }
+    30% { transform: translate(-5px, 5px); }
+    40% { transform: translate(5px, -5px); }
+    50% { transform: translate(-3px, 3px); }
+    60% { transform: translate(3px, -3px); }
+    70% { transform: translate(-2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    90% { transform: translate(-1px, 1px); }
+}
+
+.shake {
+    animation: screen-shake 0.5s ease-in-out;
+}
+
+/* ============================================
+   SEÇÃO JOGO - CLIQUE NO CORAÇÃO
+   ============================================ */
+.game-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 10;
+    background: 
+        radial-gradient(ellipse at center, rgba(0, 174, 255, 0.1) 0%, transparent 70%);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.glow-blue {
+    color: var(--blue-neon);
+    text-shadow: var(--glow-blue);
+}
+
+.glow-red {
+    color: var(--red-intense);
+    text-shadow: var(--glow-red);
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Coração Grande do Jogo */
+.big-heart {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.big-heart::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 26, 26, 0.3) 0%, transparent 70%);
+    animation: heart-aura 2s ease-in-out infinite;
+}
+
+@keyframes heart-aura {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.heart-emoji {
+    font-size: 120px;
+    filter: drop-shadow(0 0 30px rgba(255, 26, 26, 0.8));
+    transition: transform 0.1s ease;
+    user-select: none;
+}
+
+.big-heart:hover .heart-emoji {
+    transform: scale(1.1);
+}
+
+.big-heart:active .heart-emoji {
+    transform: scale(0.9);
+}
+
+.big-heart.pulse {
+    animation: heart-pulse 0.3s ease;
+}
+
+@keyframes heart-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Estatísticas do Jogo */
+.game-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    min-width: 300px;
+}
+
+.counter-box {
+    text-align: center;
+}
+
+.counter-label {
+    display: block;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.counter {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--blue-neon);
+    text-shadow: var(--glow-blue);
+    line-height: 1;
+}
+
+/* Barra de Amor */
+.love-bar-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.love-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue-neon), var(--red-intense));
+    border-radius: 5px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 20px rgba(0, 174, 255, 0.5);
+}
+
+.milestone-text {
+    font-size: 1.2rem;
+    color: var(--white);
+    text-align: center;
+    min-height: 30px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* ============================================
+   SEÇÃO GALERIA - NOSSOS MOMENTOS
+   ============================================ */
+.gallery-section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 10;
+    background: 
+        radial-gradient(ellipse at center, rgba(255, 26, 26, 0.1) 0%, transparent 70%);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    aspect-ratio: 1;
+    background: var(--gray-dark);
+}
+
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--blue-neon), var(--red-intense));
+    border-radius: 17px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 174, 255, 0.3);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    color: var(--white);
+    font-size: 14px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    animation: modal-appear 0.3s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 10px;
+    border: 3px solid var(--blue-neon);
+    box-shadow: 0 0 50px rgba(0, 174, 255, 0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    font-size: 40px;
+    color: var(--white);
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-shadow: 0 0 10px var(--red-intense);
+}
+
+.close-modal:hover {
+    color: var(--red-intense);
+}
+
+.modal-caption {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-style: italic;
+}
+
+/* ============================================
+   SEÇÃO MÚSICA
+   ============================================ */
+.music-section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    background: 
+        radial-gradient(ellipse at center, rgba(0, 174, 255, 0.1) 0%, transparent 70%);
+}
+
+.music-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.music-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.music-card:hover {
+    border-color: var(--blue-neon);
+    box-shadow: 0 0 40px rgba(0, 174, 255, 0.2);
+}
+
+.music-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: music-bounce 2s ease-in-out infinite;
+}
+
+@keyframes music-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.music-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--blue-neon);
+}
+
+.music-description {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px solid rgba(0, 174, 255, 0.3);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+}
+
+.music-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, var(--blue-neon), #0088cc);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--transition-smooth);
+    box-shadow: 0 0 20px rgba(0, 174, 255, 0.4);
+    border: none;
+    cursor: pointer;
+}
+
+.music-button:hover {
+    background: linear-gradient(135deg, var(--red-intense), #cc0000);
+    box-shadow: 0 0 30px rgba(255, 26, 26, 0.6);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   SEÇÃO CONTADOR
+   ============================================ */
+.timer-section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    background: 
+        radial-gradient(ellipse at center, rgba(255, 26, 26, 0.1) 0%, transparent 70%);
+}
+
+.timer-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    min-width: 120px;
+    transition: var(--transition-smooth);
+}
+
+.time-unit:hover {
+    border-color: var(--red-intense);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 26, 26, 0.2);
+}
+
+.time-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--blue-neon), var(--red-intense));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.time-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.timer-since {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--gray-dark);
+    border-top: 1px solid rgba(0, 174, 255, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.footer p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem !important;
+    color: var(--blue-neon);
+    font-style: italic;
+}
+
+/* ============================================
+   ANIMAÇÕES DE ENTRADA
+   ============================================ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 768px) {
+    .nav {
+        padding: 15px 20px;
+    }
+    
+    .nav ul {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .nav a {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    
+    .heart-button {
+        width: 70px;
+        height: 70px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .heart-button .heart-icon {
+        font-size: 24px;
+    }
+    
+    .button-text {
+        font-size: 9px;
+    }
+    
+    .timer-container {
+        gap: 15px;
+    }
+    
+    .time-unit {
+        padding: 20px 25px;
+        min-width: 100px;
+    }
+    
+    .time-number {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .music-card {
+        padding: 30px 20px;
+    }
+    
+    .love-message {
+        padding: 30px 40px;
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 80px 15px;
+    }
+    
+    .declaration {
+        padding: 20px;
+    }
+    
+    .big-heart {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .heart-emoji {
+        font-size: 90px;
+    }
+    
+    .game-stats {
+        padding: 30px 20px;
+        min-width: 280px;
+    }
+    
+    .counter {
+        font-size: 3rem;
+    }
+}
+
+/* ============================================
+   SCROLLBAR PERSONALIZADA
+   ============================================ */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--blue-neon), var(--red-intense));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--red-intense), var(--blue-neon));
+}
+
+/* Seleção de texto */
+::selection {
+    background: var(--red-intense);
+    color: var(--white);
+}

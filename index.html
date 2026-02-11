@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sofia ❤️ - O Amor da Minha Vida</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div id="particles"></div>
+    
+    <!-- Efeito de corações no mouse -->
+    <div id="cursor-hearts"></div>
+
+    <!-- Navegação -->
+    <nav class="nav">
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#game">Nosso Jogo</a></li>
+            <li><a href="#moments">Momentos</a></li>
+            <li><a href="#music">Música</a></li>
+            <li><a href="#timer">Tempo</a></li>
+        </ul>
+    </nav>
+
+    <!-- Seção Principal - Declaração -->
+    <section id="home" class="hero">
+        <div class="floating-hearts" id="floating-hearts"></div>
+        
+        <div class="hero-content">
+            <h1 class="glow-title">Para Sofia <span class="heart-icon">❤️</span></h1>
+            
+            <div class="declaration">
+                <p id="typewriter-text"></p>
+            </div>
+            
+            <button class="heart-button" id="love-button">
+                <span class="heart-icon">❤️</span>
+                <span class="button-text">Clique aqui</span>
+            </button>
+            
+            <div id="love-message" class="love-message hidden">
+                Você é o amor da minha vida.
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Jogo - Clique no Coração -->
+    <section id="game" class="game-section">
+        <h2 class="section-title glow-blue">Nosso Jogo do Amor 💕</h2>
+        
+        <div class="game-container">
+            <div class="big-heart" id="big-heart">
+                <span class="heart-emoji">❤️</span>
+            </div>
+            
+            <div class="game-stats">
+                <div class="counter-box">
+                    <span class="counter-label">Cliques de Amor</span>
+                    <span class="counter" id="click-counter">0</span>
+                </div>
+                
+                <div class="love-bar-container">
+                    <div class="love-bar" id="love-bar"></div>
+                </div>
+                
+                <div class="milestone-text" id="milestone-text">
+                    Clique no coração para começar...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Galeria - Nossos Momentos -->
+    <section id="moments" class="gallery-section">
+        <h2 class="section-title glow-red">Nossos Momentos ❤️</h2>
+        
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Fotos serão adicionadas via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Modal para fotos -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modal-img" src="" alt="Momento especial">
+            <p id="modal-caption" class="modal-caption"></p>
+        </div>
+    </div>
+
+    <!-- Seção Música -->
+    <section id="music" class="music-section">
+        <h2 class="section-title glow-blue">Nossa Música 🎵</h2>
+        
+        <div class="music-container">
+            <div class="music-card">
+                <div class="music-icon">🎶</div>
+                <h3>A Nossa Canção</h3>
+                <p class="music-description">Cada nota me lembra de você...</p>
+                
+                <div class="video-container">
+                    <iframe 
+                        id="youtube-player"
+                        width="100%" 
+                        height="315" 
+                        src="https://www.youtube.com/embed/VIDEO_ID" 
+                        title="Nossa Música" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                
+                <a href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" class="music-button">
+                    🎵 Ouvir no YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contador -->
+    <section id="timer" class="timer-section">
+        <h2 class="section-title glow-red">Nosso amor já dura...</h2>
+        
+        <div class="timer-container">
+            <div class="time-unit">
+                <span class="time-number" id="days">000</span>
+                <span class="time-label">Dias</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">Horas</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">Minutos</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">Segundos</span>
+            </div>
+        </div>
+        
+        <p class="timer-since">Desde o dia que mudou minha vida 💕</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Feito com ❤️ para Sofia</p>
+        <p class="footer-quote">"Você é meu hoje e todos os meus amanhãs"</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
